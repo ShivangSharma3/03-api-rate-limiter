@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#152542;font:16px/1.45 system-ui}
+header,main{width:min(1040px,92%);margin:auto}
+header,.heading,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #d8dfed}
+strong{font-size:20px;letter-spacing:-.6px}
+i{color:#2157df;letter-spacing:-2px;font-size:24px;margin-right:8px}
+a,#clear{color:#2255d8;text-decoration:none;font-size:14px;font-weight:600}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.05em;margin:32px 0 0}
+p{color:#536683;margin:6px 0 24px}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+section{background:white;padding:26px;border-radius:18px;border:1px solid #dce4f1}
+h2{margin:0;font-size:19px;letter-spacing:-.5px}
+label{display:block;font-size:14px;font-weight:600;margin-top:18px}
+[hidden]{display:none}
+select,input,button{font:inherit;padding:12px;border:1px solid #ccd6e5;border-radius:9px;color:inherit;background:white}
+select,input{display:block;width:100%;font-size:16px;font-weight:400;margin-top:6px}
+#hint{font-size:14px;margin:10px 0 16px}
+.actions{margin-top:24px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:disabled{opacity:.55}
+.actions button{flex:1;color:#2157df;background:#edf3ff;border:0}
+#burst{background:#2157df;color:white;flex:1.4}
+.monitor{background:#152d5c;color:#fff;display:grid;justify-items:center;align-content:space-between;gap:18px}
+.dial{width:210px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink,#76e3ce) var(--fill,0%),#344e7c 0);padding:16px}
+.dial div{height:100%;border-radius:50%;background:#152d5c;display:grid;place-content:center;text-align:center}
+.dial strong{font:600 46px system-ui}
+.dial span,#status{color:#ccdaf3}
+#status{text-align:center;margin:0}
+.log{margin:20px 0 50px}
+#clear{border:0;padding:6px}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:14px;font-size:14px;white-space:nowrap}
+td,th{padding:12px 12px 12px 0;border-bottom:1px solid #e4eaf3}
+th{color:#536683;font-weight:500}
+#empty{text-align:center;margin:24px 0 6px;font-size:14px}
+.ok{color:#047355}.denied{color:#b03c15}
+@media(max-width:720px){.layout{grid-template-columns:1fr}section{padding:18px;min-width:0}.dial{width:180px}.log{padding:14px}}
