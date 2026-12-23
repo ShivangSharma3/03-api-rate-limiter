@@ -12,7 +12,7 @@ Use Python 3.11 or newer from the repository root.
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-python -m uvicorn main:app --port 8002 --no-proxy-headers
+python -m uvicorn core.main:app --port 8002 --no-proxy-headers
 ```
 
 Open [Swagger UI](http://127.0.0.1:8002/docs). Expand **POST /check/{policy}**, click **Try it out**, choose **sliding-log**, leave **scope** at **ip** and click **Execute** six times within ten seconds. The first five responses report 4, 3, 2, 1 and 0 remaining. The sixth returns 429. Wait for the number of seconds in Retry-After and try again.
@@ -61,7 +61,7 @@ This is a local learning service. Each policy and scope has a separate quota. Th
 
 ```bash
 python -m pytest -q
-RATE_LIMIT=100 WINDOW_SECONDS=60 python -m uvicorn main:app --port 8002 --no-proxy-headers
+RATE_LIMIT=100 WINDOW_SECONDS=60 python -m uvicorn core.main:app --port 8002 --no-proxy-headers
 ```
 
 With that server running, execute `./.venv/bin/python -m benchmarks.burst` in a second terminal at the project root. It issues 1,000 requests through 20 threads using a fresh user and sliding-log. It checks that 100 are admitted and 900 denied within one window.
@@ -70,7 +70,7 @@ With that server running, execute `./.venv/bin/python -m benchmarks.burst` in a 
 
 | Path | Purpose |
 | --- | --- |
-| main.py | ASGI entry point |
+| core/main.py | ASGI entry point |
 | rate_limiter/api.py | HTTP, settings, identity and response headers |
 | rate_limiter/policies.py | Algorithms and admission decision |
 | rate_limiter/storage.py | Locking, cleanup and Redis conflict handling |
