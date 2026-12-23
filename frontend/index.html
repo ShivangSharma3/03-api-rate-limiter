@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rate limit lab</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
+<body><header><strong><i>///</i> Rate limit lab</strong><a href="/docs">API docs ↗</a></header>
+<main><h1>Test a request limit</h1><p id="config">Loading quota settings…</p>
+<div class="layout"><section><h2>Request settings</h2>
+<label>Algorithm<select id="policy">
+<option value="sliding-log">Sliding window log</option>
+<option value="fixed-window">Fixed window</option>
+<option value="sliding-counter">Sliding window counter</option>
+<option value="token-bucket">Token bucket</option>
+<option value="leaky-bucket">Leaky bucket</option>
+</select></label>
+<p id="hint"></p>
+<label>Identify by<select id="scope"><option value="ip">IP address</option><option value="user">User ID</option></select></label>
+<label id="user" hidden>User ID<input id="identity" value="alice" maxlength="64"></label>
+<div class="actions"><button id="single" disabled>Send one</button><button id="burst" disabled>Send 6 requests</button></div></section>
+<section class="monitor"><h2>Quota after last request</h2>
+<div class="dial"><div><strong id="remaining">—</strong><span>remaining</span></div></div>
+<p role="status" id="status">Send a request to check the quota.</p></section></div>
+<section class="log"><div class="heading"><h2>Request history</h2><button id="clear">Clear history</button></div>
+<div class="table"><table><thead><tr><th>Time</th><th>Policy</th><th>Client</th><th>Status</th><th>Remaining</th><th>Retry in</th></tr></thead><tbody></tbody></table></div>
+<p id="empty">Results from this tab will appear here.</p></section></main></body></html>
